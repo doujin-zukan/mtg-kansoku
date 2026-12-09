@@ -1,0 +1,11 @@
+# 生成物・生データ・バイナリDBはリポジトリに入れない
+# (DBは data/kansoku.sql テキストダンプで持ち回る)
+site-build/
+data/raw/
+data/kansoku.db
+data/kansoku_public.db
+data/kansoku_public.sql
+data/fetch_images.log
+__pycache__/
+*.pyc
+collect.log
