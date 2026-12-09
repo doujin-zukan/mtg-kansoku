@@ -1,4 +1,4 @@
-// MTG観測所 静的生成器
+// MTG買取＆販売価格観測所 静的生成器
 // 構成は既存観測所（ホーム/カード一覧/指数/ポートフォリオ）と
 // 同型の自前実装。文言・デザインは自作。
 // 入力: 公開DB（環境変数 KANSOKU_DB、既定 data/kansoku.db）
@@ -12,7 +12,7 @@ import { createHash } from "node:crypto";
 
 const BASE = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const DIST = path.join(BASE, "site-build", "dist");
-const SITE = "MTG観測所";
+const SITE = "MTG買取＆販売価格観測所";
 const ORIGIN = "https://mtg.kurousagi-investor.com";
 
 // AdSense差し込み口: 既定値は無効（ユニット未作成）。
@@ -869,6 +869,19 @@ const byBuyPbDesc = [...pubs].sort((a, b) =>
   (b.buyPb?.price ?? 0) - (a.buyPb?.price ?? 0));
 const byBuyDesc = [...pubs].sort((a, b) =>
   (buyOf(b)?.price ?? 0) - (buyOf(a)?.price ?? 0));
+// 総合ランキング用：出典をまたいで各カードの最高記録価格を採用し、出典を明記する
+// （2026-12-09 社長指示。Black Lotus 735万円が買取目安の表に埋もれる問題への対応）
+for (const c of pubs) {
+  const cand = [
+    { label: "販売価格（カードラボ）", price: c.sellClabo?.price },
+    { label: "買取価格（晴れる屋）", price: c.buyReal?.price },
+    { label: "買取目安（PRICE BASE）", price: c.buyPb?.price },
+    { label: "フリマ相場（中央値）", price: c.furima?.price },
+  ].filter((x) => x.price != null);
+  c.overall = cand.length ? cand.reduce((a, b) => (b.price > a.price ? b : a)) : null;
+}
+const byOverallDesc = [...pubs].sort((a, b) =>
+  (b.overall?.price ?? 0) - (a.overall?.price ?? 0));
 const movers = pubs.filter((c) => c.hasImage && c.chg1 != null && Math.abs(c.chg1) > 0.05);
 // 高騰/下落は符号で分けてから並べる。混在プールの両端を切ると、片方向の
 // 該当が8件未満（0件の日は特に）の日に反対向きのカードが混入する
@@ -972,8 +985,8 @@ page("index.html", "/", "",
 </div>
 </div>
 
-<h2>高額ランキング（販売価格）</h2>
-<div class="cards">${bySellDesc.filter((c) => c.sellClabo && c.hasImage).slice(0, 12).map((c, i) => cardHtml(c, i + 1, "thumb-l")).join("")}</div>
+<h2>総合高額ランキング</h2>
+<div class="cards">${byOverallDesc.filter((c) => c.overall && c.hasImage).slice(0, 12).map((c, i) => cardHtml(c, i + 1, "thumb-l")).join("")}</div>
 <p><a href="/ranking/">高額ランキングをもっと見る →</a>　<a href="/all-card/">カード一覧で探す →</a></p>
 
 <h2>高騰トレンド（${risers.some((p) => p.weekly) ? "前日比＋週間" : "前日比"}）</h2>
@@ -1309,6 +1322,12 @@ ${[...c.hist.pricebase].reverse().map((h) =>
 page("ranking/index.html", "/ranking/", "高額ランキング",
 "MTGカードの買取価格・販売価格・フリマ相場の高額ランキング。",
 `<h1>高額ランキング</h1>
+<h2>総合ランキング（出典横断・最高価格）</h2>
+<p class="muted small">各カードについて、販売価格・買取価格・買取目安・フリマ相場の中で最も高い記録価格を採用し、出典を明記しています。</p>
+<table><tr><th>順位</th><th>カード</th><th>レアリティ</th><th>価格</th><th>出典</th><th>判定</th></tr>
+${byOverallDesc.filter((c) => c.overall).slice(0, 100).map((c, i) =>
+`<tr><td><span class="rank-badge${i < 3 ? " r" + (i + 1) : ""}">${i + 1}</span></td><td>${thumbHtml(c, "thumb-s")}<a href="/card/${slug(c.code)}/">${esc(c.name)}</a><div class="code small muted">${esc(c.card_code)}（${esc(c.variant)}）</div></td><td>${esc(rarityLabel(c.rarity))}</td><td><b>${yen(c.overall.price)}</b></td><td>${esc(c.overall.label)}</td><td>${judgeBadge(c.judge)}</td></tr>`).join("")}
+</table>
 <h2>買取価格（晴れる屋）</h2>
 <table><tr><th>順位</th><th>カード</th><th>レアリティ</th><th>買取価格</th><th>判定</th></tr>
 ${[...pubs].filter((c) => c.buyReal).sort((a, b) => b.buyReal.price - a.buyReal.price).slice(0, 100).map((c, i) =>
@@ -1379,10 +1398,10 @@ writePage("search/index.html", `<!DOCTYPE html>
 
 // ---------- about / privacy / contact ----------
 page("about/index.html", "/about/", "このサイトについて",
-"MTG観測所の概要、価格データの出典と更新頻度、免責事項。",
+"MTG買取＆販売価格観測所の概要、価格データの出典と更新頻度、免責事項。",
 `<h1>このサイトについて</h1>
 <h2>概要</h2>
-<p>MTG観測所は、マジック：ザ・ギャザリング（MTG）のカード価格を毎日記録し、推移を公開する個人サイトです。同名のカードでも版（セット）・言語・Foilごとに分けて記録しています。</p>
+<p>MTG買取＆販売価格観測所は、マジック：ザ・ギャザリング（MTG）のカード価格を毎日記録し、推移を公開する個人サイトです。同名のカードでも版（セット）・言語・Foilごとに分けて記録しています。</p>
 <h2>価格データの出典</h2>
 <ul>
 <li>買取価格：<a href="https://www.hareruyamtg.com/" rel="nofollow">晴れる屋</a>の買取表（買取検索）。状態は美品（NM）基準です。</li>
@@ -1400,9 +1419,9 @@ page("about/index.html", "/about/", "このサイトについて",
 <p>本サイトは個人が運営するファンサイトです。マジック：ザ・ギャザリング（MTG）および各カードの権利は、Wizards of the Coast および各権利者に帰属します。</p>`);
 
 page("privacy/index.html", "/privacy/", "プライバシーポリシー",
-"MTG観測所のプライバシーポリシー（広告・アクセス解析・個人情報の扱い）。",
+"MTG買取＆販売価格観測所のプライバシーポリシー（広告・アクセス解析・個人情報の扱い）。",
 `<h1>プライバシーポリシー</h1>
-<p>本サイト（MTG観測所）における個人情報の取り扱いについて、以下のとおり定めます。</p>
+<p>本サイト（MTG買取＆販売価格観測所）における個人情報の取り扱いについて、以下のとおり定めます。</p>
 <h2>広告について</h2>
 <p>本サイトでは、第三者配信の広告サービス「Google AdSense」を利用しています。広告配信事業者は、ユーザーの興味に応じた広告を表示するため Cookie を使用することがあります。Cookie を無効にする方法や Google AdSense の詳細は、Google の「広告 – ポリシーと規約」をご確認ください。</p>
 <h2>アフィリエイトプログラムについて</h2>
@@ -1484,7 +1503,7 @@ if (fs.existsSync(CARD_IMG_SRC)) {
 }
 writePage("site.webmanifest", JSON.stringify({
   name: SITE,
-  short_name: "MTG観測所",
+  short_name: "MTG買取＆販売価格観測所",
   start_url: "/",
   display: "standalone",
   background_color: "#f0fdfa",
