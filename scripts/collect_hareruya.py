@@ -118,6 +118,7 @@ def load_progress():
 
 
 def save_progress(p):
+    os.makedirs(os.path.dirname(PROGRESS), exist_ok=True)
     tmp = PROGRESS + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump(p, f, ensure_ascii=False)
