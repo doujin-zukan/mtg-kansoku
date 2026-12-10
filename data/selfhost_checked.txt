@@ -5926,3 +5926,10 @@ wth-167-ja-nonfoil
 wth-46-en-nonfoil
 wth-46-ja-nonfoil
 fin-184-ja-nonfoil
+fin-264-en-nonfoil
+fin-77-ja-nonfoil
+fra-11-en-nonfoil
+mh3-17-ja-nonfoil
+mh3-9-ja-nonfoil
+sos-244-en-nonfoil
+tla-247-ja-nonfoil
