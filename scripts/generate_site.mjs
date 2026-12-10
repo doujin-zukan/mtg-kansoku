@@ -16,16 +16,21 @@ const SITE = "MTG買取＆販売価格観測所";
 const ORIGIN = "https://mtg.kurousagi-investor.com";
 const INDEXNOW_KEY = "e7422944343afae9fb2ffd99a961bcbb"; // IndexNow（Bing系への即時通知）用キー。<key>.txt として公開配信する前提の値で秘密情報ではない。
 
-// AdSense差し込み口: 既定値は無効（ユニット未作成）。
+// AdSense差し込み口: 既定値はユニット「rabuka-top」（ラブカと共用）。
 // 環境変数 ADSENSE_CODE（head内）/ ADSENSE_SLOT_HTML（main冒頭）で
 // 上書き可能。"none" を指定すると無効化できる。
+const DEFAULT_ADSENSE_CODE =
+  `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9549524315892885" crossorigin="anonymous"></script>`;
+const DEFAULT_ADSENSE_SLOT_HTML =
+  `<!-- rabuka-top -->\n<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9549524315892885" data-ad-slot="9533069498" data-ad-format="auto" data-full-width-responsive="true"></ins>\n<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>`;
 function adsenseEnv(name, fallback) {
   const v = process.env[name];
   if (v === "none") return "";
   return v || fallback;
 }
-const ADSENSE_CODE = adsenseEnv("ADSENSE_CODE", "");
-const ADSENSE_SLOT_HTML = adsenseEnv("ADSENSE_SLOT_HTML", "");
+const ADSENSE_CODE = adsenseEnv("ADSENSE_CODE", DEFAULT_ADSENSE_CODE);
+const ADSENSE_SLOT_HTML =
+  adsenseEnv("ADSENSE_SLOT_HTML", DEFAULT_ADSENSE_SLOT_HTML);
 
 const RARITY_ORDER = ["mythic", "special", "rare", "bonus",
   "uncommon", "common"];
