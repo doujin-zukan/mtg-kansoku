@@ -7628,7 +7628,6 @@ INSERT INTO "prices" VALUES('hob-229-ja-foil','furima','2026-12-11',4180,NULL);
 INSERT INTO "prices" VALUES('hob-249-en-foil','furima','2026-12-11',4180,NULL);
 INSERT INTO "prices" VALUES('hob-265-en-foil','furima','2026-12-11',4180,NULL);
 INSERT INTO "prices" VALUES('lea-284-en-nonfoil','furima','2026-12-11',118800,NULL);
-INSERT INTO "prices" VALUES('lea-94-en-nonfoil','furima','2026-12-11',895,NULL);
 INSERT INTO "prices" VALUES('leb-2-en-nonfoil','furima','2026-12-11',3800,NULL);
 INSERT INTO "prices" VALUES('leb-260-en-nonfoil','furima','2026-12-11',9444,NULL);
 INSERT INTO "prices" VALUES('leb-276-en-nonfoil','furima','2026-12-11',2000,NULL);
@@ -7636,7 +7635,13 @@ INSERT INTO "prices" VALUES('leb-285-en-nonfoil','furima','2026-12-11',118800,NU
 INSERT INTO "prices" VALUES('sos-306-en-foil','furima','2026-12-11',2225,NULL);
 INSERT INTO "prices" VALUES('tmp-70-en-nonfoil','furima','2026-12-11',35300,NULL);
 INSERT INTO "prices" VALUES('tmp-70-ja-nonfoil','furima','2026-12-11',35300,NULL);
-INSERT INTO "prices" VALUES('usg-103-en-nonfoil','furima','2026-12-11',9600,NULL);
+INSERT INTO "prices" VALUES('2ed-278-en-nonfoil','furima','2026-12-11',89750,NULL);
+INSERT INTO "prices" VALUES('3ed-282-en-nonfoil','furima','2026-12-11',89750,NULL);
+INSERT INTO "prices" VALUES('leb-278-en-nonfoil','furima','2026-12-11',87500,NULL);
+INSERT INTO "prices" VALUES('leb-81-en-nonfoil','furima','2026-12-11',1480,NULL);
+INSERT INTO "prices" VALUES('mir-315-en-nonfoil','furima','2026-12-11',47500,NULL);
+INSERT INTO "prices" VALUES('mir-315-ja-nonfoil','furima','2026-12-11',47500,NULL);
+INSERT INTO "prices" VALUES('soa-79-ja-nonfoil','furima','2026-12-11',2750,NULL);
 INSERT INTO "prices" VALUES('tla-5-ja-foil','hareruya','2026-12-11',100,NULL);
 INSERT INTO "prices" VALUES('tla-5-en-foil','hareruya','2026-12-11',400,NULL);
 INSERT INTO "prices" VALUES('tla-6-ja-foil','hareruya','2026-12-11',100,NULL);
@@ -8068,16 +8073,14 @@ INSERT INTO "prices" VALUES('fin-569-en-foil','pricebase','2026-12-11',2200,NULL
 INSERT INTO "prices" VALUES('fic-474-en-foil','pricebase','2026-12-11',1700,NULL);
 INSERT INTO "prices" VALUES('exo-72-ja-nonfoil','pricebase','2026-12-11',1550,NULL);
 INSERT INTO "prices" VALUES('fin-566-en-foil','pricebase','2026-12-11',1100,NULL);
-INSERT INTO "prices" VALUES('2ed-278-en-nonfoil','furima','2026-12-11',89750,NULL);
-INSERT INTO "prices" VALUES('3ed-282-en-nonfoil','furima','2026-12-11',89750,NULL);
-INSERT INTO "prices" VALUES('lea-161-en-nonfoil','furima','2026-12-11',1700,NULL);
-INSERT INTO "prices" VALUES('leb-162-en-nonfoil','furima','2026-12-11',1700,NULL);
-INSERT INTO "prices" VALUES('leb-187-en-nonfoil','furima','2026-12-11',2000,NULL);
-INSERT INTO "prices" VALUES('leb-278-en-nonfoil','furima','2026-12-11',87500,NULL);
-INSERT INTO "prices" VALUES('leb-81-en-nonfoil','furima','2026-12-11',1480,NULL);
-INSERT INTO "prices" VALUES('mir-315-en-nonfoil','furima','2026-12-11',47500,NULL);
-INSERT INTO "prices" VALUES('mir-315-ja-nonfoil','furima','2026-12-11',47500,NULL);
-INSERT INTO "prices" VALUES('soa-79-ja-nonfoil','furima','2026-12-11',2750,NULL);
+INSERT INTO "prices" VALUES('2ed-287-en-nonfoil','furima','2026-12-11',163900,NULL);
+INSERT INTO "prices" VALUES('lea-161-en-nonfoil','furima','2026-12-11',2350,NULL);
+INSERT INTO "prices" VALUES('lea-94-en-nonfoil','furima','2026-12-11',490,NULL);
+INSERT INTO "prices" VALUES('lea-98-en-nonfoil','furima','2026-12-11',1425,NULL);
+INSERT INTO "prices" VALUES('leb-162-en-nonfoil','furima','2026-12-11',2500,NULL);
+INSERT INTO "prices" VALUES('leb-187-en-nonfoil','furima','2026-12-11',2450,NULL);
+INSERT INTO "prices" VALUES('leb-287-en-nonfoil','furima','2026-12-11',163900,NULL);
+INSERT INTO "prices" VALUES('usg-103-en-nonfoil','furima','2026-12-11',9650,NULL);
 CREATE TABLE runs (
   date TEXT NOT NULL,
   source TEXT NOT NULL,
@@ -8102,7 +8105,7 @@ INSERT INTO "runs" VALUES('2026-12-10','furima',271,26,'targets>=10000 yen; with
 INSERT INTO "runs" VALUES('2026-12-11','hareruya',4228,774,'sets=16 unmatched=76 variant_skipped=941');
 INSERT INTO "runs" VALUES('2026-12-11','clabo',2221,0,'category 3352 all pages; unmatched=76 token_skipped=39');
 INSERT INTO "runs" VALUES('2026-12-11','pricebase',1928,119,'mtg-kaitorilist; unmatched=380 name_unverified=84');
-INSERT INTO "runs" VALUES('2026-12-11','furima',271,10,'targets>=10000 yen; with_stats=222; rate_limited=0');
+INSERT INTO "runs" VALUES('2026-12-11','furima',271,8,'targets>=10000 yen; with_stats=220; rate_limited=0');
 CREATE INDEX idx_cards_set_num ON cards(set_code, collector_number);
 CREATE INDEX idx_cards_name_en ON cards(name_en);
 COMMIT;
