@@ -5934,3 +5934,8 @@ mh3-9-ja-nonfoil
 sos-244-en-nonfoil
 tla-247-ja-nonfoil
 trk-220-ja-foil
+fin-242-en-nonfoil
+fra-13-en-foil
+fra-13-ja-foil
+sos-9-en-foil
+tla-205-en-foil
